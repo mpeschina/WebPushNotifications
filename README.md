@@ -1,9 +1,11 @@
 # Streamlit Web Push
 
-Reusable Web Push notifications for Streamlit apps. This repo is a stripped down 
-version of my web push implementation that uses a MongoDB as persistence layer. 
-It is a Python package, a custom Streamlit component for browser subscribe/unsubscribe,
+Reusable Web Push notifications for Streamlit apps. It is a small Python package 
+implementing a custom Streamlit component for browser subscribe/unsubscribe,
 JSON-backed demo persistence, and a minimal prototype app.
+
+This repo is a stripped down version of my web push implementation that uses a 
+MongoDB as persistence layer. 
 
 ## What It Provides
 
