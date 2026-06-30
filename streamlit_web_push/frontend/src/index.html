@@ -8,6 +8,7 @@
       :root {
         color-scheme: light;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --primary-color: #ff4b4b;
       }
 
       body {
@@ -36,8 +37,8 @@
       }
 
       button.primary {
-        background: #047857;
-        border-color: #047857;
+        background: var(--primary-color);
+        border-color: var(--primary-color);
         color: #ffffff;
       }
 
@@ -104,6 +105,11 @@
           args.enable_label || "Enable notifications";
         document.getElementById("disable").textContent =
           args.disable_label || "Disable notifications";
+      }
+
+      function setTheme(theme) {
+        const primaryColor = theme && theme.primaryColor ? theme.primaryColor : "#ff4b4b";
+        document.documentElement.style.setProperty("--primary-color", primaryColor);
       }
 
       function urlBase64ToUint8Array(base64String) {
@@ -216,6 +222,7 @@
           return;
         }
         args = event.data.args || {};
+        setTheme(event.data.theme);
         setLabels();
         setFrameHeight(document.body.scrollHeight + 8);
       });

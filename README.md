@@ -126,8 +126,12 @@ For local Streamlit runs, the component falls back to:
 /app/static/sw.js
 ```
 
-For iPhone/iPad Web Push, open the deployed HTTPS app in Safari, add it to the
-Home Screen, launch it from the Home Screen icon, then enable notifications.
+For iPhone/iPad Web Push:
+
+1. Open the deployed HTTPS app in Safari.
+2. Tap Share, then scroll down and Add to Home Screen. Name it `Push`.
+3. Open `Push` from the Home Screen icon.
+4. Enable notifications in the app.
 
 ## Tests
 

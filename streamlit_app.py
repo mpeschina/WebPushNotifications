@@ -40,6 +40,13 @@ vapid_subject = "mailto:you@example.com"
     )
 
 st.subheader("Device subscription")
+st.warning(
+        "iPhone/iPad setup:\n\n"
+        "1. Open this site in Safari.\n"
+        "2. Tap Share, then scroll down and Add to Home Screen. Name it \"Push\".\n"
+        "3. Open Push from the Home Screen icon.\n"
+        "4. Enable notifications here."
+    )
 render_push_settings(
     user_id=DEMO_USER_ID,
     user_email=DEMO_USER_EMAIL,
