@@ -50,6 +50,7 @@ def render_push_settings(
     now: datetime | None = None,
     service_worker_url: str = "/~/+/app/static/sw.js",
     show_subscriptions: bool = True,
+    show_subscription_endpoints: bool = True,
     key: str | None = None,
 ) -> dict | None:
     if not push_configured(config):
@@ -84,7 +85,12 @@ def render_push_settings(
             st.error(value.get("error", "Could not update push notification settings."))
 
     if show_subscriptions:
-        render_subscriptions(store, user_id, component_state_key=component_state_key)
+        render_subscriptions(
+            store,
+            user_id,
+            component_state_key=component_state_key,
+            show_endpoints=show_subscription_endpoints,
+        )
 
     return value
 
@@ -94,6 +100,7 @@ def render_subscriptions(
     user_id: str,
     *,
     component_state_key: str | None = None,
+    show_endpoints: bool = True,
 ) -> None:
     subscriptions = store.subscriptions_for_user(user_id)
 
@@ -114,7 +121,8 @@ def render_subscriptions(
             cols[0].caption(user_agent)
             if updated_at:
                 cols[0].caption(f"Last updated: {updated_at}")
-            cols[0].caption(endpoint)
+            if show_endpoints:
+                cols[0].caption(endpoint)
 
             if cols[1].button("Remove", key=f"remove_push_subscription_{key_hash}", use_container_width=True):
                 store.delete_subscription(endpoint)

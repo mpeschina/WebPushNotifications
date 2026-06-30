@@ -52,6 +52,7 @@ render_push_settings(
     user_email=DEMO_USER_EMAIL,
     store=store,
     config=config,
+    show_subscription_endpoints=False,
 )
 
 st.subheader("Send a test")
